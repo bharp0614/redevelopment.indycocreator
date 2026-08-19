@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residential Redevelopment Company</title>
+    <style>
+        /* CSS Variables for neutral, professional, trustworthy design */
+        :root {
+            --primary: #1e293b; /* Slate 800 */
+            --secondary: #0f172a; /* Slate 900 */
+            --accent: #2563eb; /* Blue 600 */
+            --accent-hover: #1d4ed8; /* Blue 700 */
+            --bg-light: #f8fafc; /* Slate 50 */
+            --bg-white: #ffffff;
+            --text-main: #334155; /* Slate 700 */
+            --text-muted: #64748b; /* Slate 500 */
+            --border: #e2e8f0; /* Slate 200 */
+            --radius: 8px; /* Slightly softer corners for images */
+        }
+
+        /* Reset & Base Styles */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-main); background-color: var(--bg-light); line-height: 1.6; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* Typography */
+        h1, h2, h3, h4 { color: var(--primary); margin-bottom: 1rem; line-height: 1.2; }
+        h1 { font-size: 2.5rem; font-weight: 800; color: white; }
+        h2 { font-size: 2rem; font-weight: 700; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+        h3 { font-size: 1.25rem; font-weight: 600; }
+        p { margin-bottom: 1rem; }
+
+        /* Layout & Utilities */
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .section { padding: 5rem 0; background-color: var(--bg-white); margin-bottom: 1rem; }
+        .section-alt { background-color: var(--bg-light); }
+        .hidden { display: none !important; }
+        
+        /* Buttons */
+        .btn-primary, .btn-secondary { display: inline-block; padding: 0.75rem 1.5rem; font-weight: 600; border-radius: 4px; text-align: center; cursor: pointer; text-decoration: none !important; border: none; font-size: 1rem; transition: all 0.2s ease;}
+        .btn-primary { background-color: var(--accent); color: white; }
+        .btn-primary:hover { background-color: var(--accent-hover); color: white;}
+        .btn-secondary { background-color: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background-color: white; color: var(--primary); }
+        .btn-secondary.dark { color: var(--primary); border-color: var(--primary); }
+        .btn-secondary.dark:hover { background-color: var(--primary); color: white; }
+
+        /* Header */
+        header { background-color: var(--bg-white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 1rem 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+        nav ul { display: flex; gap: 1.5rem; align-items: center; }
+        nav a { color: var(--text-main); font-weight: 500; }
+        nav a:hover { color: var(--accent); text-decoration: none; }
+        
+        /* Heroes with Image Backgrounds */
+        .hero { 
+            background-color: var(--primary); 
+            color: white; 
+            padding: 8rem 0; 
+            text-align: center; 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        /* Gradient Overlay for text readability */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9));
+            z-index: 1;
+        }
+        .hero .container { position: relative; z-index: 2; }
+        .hero p { font-size: 1.25rem; max-width: 700px; margin: 0 auto 2rem; color: #e2e8f0; }
+        .hero-actions { display: flex; gap: 1rem; justify-content: center; }
+
+        /* Trust Strip */
+        .trust-strip { background-color: var(--accent); color: white; padding: 1.5rem 0; text-align: center; font-weight: 600; letter-spacing: 0.5px; }
+        .trust-strip ul { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        /* Cards with Images */
+        .card { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .card-img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 1.5rem; }
+        
+        /* Project Cards */
+        .project-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .project-card img { width: 100%; height: 250px; object-fit: cover; border-bottom: 1px solid var(--border); }
+        .project-content { padding: 1.5rem; }
+        .status-badge { display: inline-block; padding: 0.25rem 0.75rem; font-size: 0.85rem; font-weight: 700; border-radius: 50px; margin-bottom: 1rem; background: var(--bg-light); color: var(--primary); text-transform: uppercase; border: 1px solid var(--border);}
+        .status-completed { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+        .status-renovation { background: #fef9c3; color: #854d0e; border-color: #fef08a; }
+        .status-acquired { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+
+        /* Forms */
+        form { background: var(--bg-light); padding: 2.5rem; border: 1px solid var(--border); border-radius: var(--radius); }
+        fieldset { border: none; margin-bottom: 2rem; }
+        legend { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--primary); border-bottom: 2px solid var(--border); width: 100%; padding-bottom: 0.5rem;}
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--primary); }
+        input[type="text"], input[type="email"], input[type="tel"], select, textarea { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 4px; font-family: inherit; font-size: 1rem; transition: border-color 0.2s;}
+        input:focus, select:focus { outline: none; border-color: var(--accent); }
+        .checkbox-wrapper { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 1.5rem; }
+        .checkbox-wrapper input { margin-top: 0.3rem; width: 1.2rem; height: 1.2rem; }
+        .checkbox-wrapper label { font-weight: 400; color: var(--text-main); }
+
+        /* Content Images */
+        .content-image { border-radius: var(--radius); width: 100%; height: 400px; object-fit: cover; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+
+        /* Footer */
+        footer { background-color: var(--secondary); color: #94a3b8; padding: 4rem 0 2rem; }
+        footer h4 { color: white; margin-bottom: 1.5rem; border-bottom: none; font-size: 1.1rem;}
+        footer a { color: #cbd5e1; }
+        footer a:hover { color: white; text-decoration: none;}
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+
+        /* JSON Output Console (For Prototype demonstration) */
+        #json-output { background: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 4px; font-family: monospace; overflow-x: auto; margin-top: 2rem; display: none; border-left: 4px solid #10b981; }
+    </style>
+</head>
+<body>
+
+    <!-- SITE HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Redeveloper</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#sell">Sell a Property</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#sell" class="btn-primary">Submit a Property</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==============================================
+             HOME VIEW
+             ============================================== -->
+        <div id="view-home" class="view">
+            <!-- Hero with Beautiful Renovated Home Background -->
+            <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                <div class="container">
+                    <h1>Residential Redevelopment in Central Indiana</h1>
+                    <p>Direct property buyers backed by 30 years of construction-management experience. No high-pressure sales, no fabricated calculators.</p>
+                    <div class="hero-actions">
+                        <a href="#sell" class="btn-primary">Submit a Property</a>
+                        <a href="#projects" class="btn-secondary">View Our Projects</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="trust-strip">
+                <div class="container">
+                    <ul>
+                        <li>✓ 30 Years Construction Management</li>
+                        <li>✓ Locally Operated & Owned</li>
+                        <li>✓ Dedicated In-House Renovation Crews</li>
+                    </ul>
+                </div>
+            </div>
+
+            <section class="section container">
+                <div style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+                    <h2>Common Situations We Work With</h2>
+                    <p>Every property has a unique history. We are equipped to acquire properties in situations that traditional buyers often avoid.</p>
+                </div>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Older residential home" class="card-img">
+                        <div class="card-content">
+                            <h3>Inherited Properties</h3>
+                            <p>Managing an estate or a house left behind by a loved one can be overwhelming. We buy as-is.</p>
+                            <a href="#sell" style="font-weight: 600;">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="House needing repairs" class="card-img">
+                        <div class="card-content">
+                            <h3>Major Repairs Needed</h3>
+                            <p>Homes requiring structural work, new roofs, water damage repair, or complete cosmetic updates.</p>
+                            <a href="#sell" style="font-weight: 600;">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vacant property interior" class="card-img">
+                        <div class="card-content">
+                            <h3>Problem Rentals</h3>
+                            <p>Landlord-owned properties with severe deferred maintenance, past tenant damage, or prolonged vacancy.</p>
+                            <a href="#sell" style="font-weight: 600;">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==============================================
+             SELL A PROPERTY VIEW
+             ============================================== -->
+        <div id="view-sell" class="view hidden">
+            <!-- Hero with subtle residential neighborhood background -->
+            <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); padding: 6rem 0;">
+                <div class="container">
+                    <h1>Sell Your Property Directly to Us</h1>
+                    <p>We acquire and redevelop residential properties throughout Central Indiana. There is no obligation to accept an offer.</p>
+                </div>
+            </section>
+
+            <section class="section container">
+                <div class="grid-2">
+                    <div style="padding-right: 2rem;">
+                        <h2>How Our Acquisition Process Works</h2>
+                        <p style="font-size: 1.1rem; margin-bottom: 2rem;">Our goal is to make the transition of your property as straightforward as possible. We do not use automated calculators or high-pressure sales tactics.</p>
+                        
+                        <div style="margin-bottom: 3rem;">
+                            <h3 style="color: var(--accent); margin-bottom: 0.5rem;">1. Initial Contact</h3>
+                            <p>Submit your property details through our secure form.</p>
+                            
+                            <h3 style="color: var(--accent); margin-bottom: 0.5rem; margin-top: 1.5rem;">2. Information Review</h3>
+                            <p>We evaluate recent comparable sales and local zoning.</p>
+                            
+                            <h3 style="color: var(--accent); margin-bottom: 0.5rem; margin-top: 1.5rem;">3. On-Site Walkthrough</h3>
+                            <p>We schedule a brief, in-person walkthrough to assess necessary repairs.</p>
+                            
+                            <h3 style="color: var(--accent); margin-bottom: 0.5rem; margin-top: 1.5rem;">4. Written Offer</h3>
+                            <p>You receive a clear, written offer based on our renovation scope.</p>
+                            
+                            <h3 style="color: var(--accent); margin-bottom: 0.5rem; margin-top: 1.5rem;">5. Title & Closing</h3>
+                            <p>We handle the transaction safely through a reputable, local title company.</p>
+                        </div>
+
+                        <h2>How We Calculate Offers</h2>
+                        <ul style="margin-left: 1.5rem; margin-top: 1rem; color: var(--text-muted);">
+                            <li style="margin-bottom: 0.5rem;">Current property condition & structural integrity</li>
+                            <li style="margin-bottom: 0.5rem;">Cost of required structural and cosmetic updates</li>
+                            <li style="margin-bottom: 0.5rem;">Comparable property values in the neighborhood</li>
+                            <li style="margin-bottom: 0.5rem;">Holding costs during the renovation period</li>
+                            <li style="margin-bottom: 0.5rem;">Standard closing expenses</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <form id="property-form">
+                            <fieldset>
+                                <legend>Property Details</legend>
+                                <div class="form-group">
+                                    <label for="address">Property Address *</label>
+                                    <input type="text" id="address" name="address" required placeholder="123 Main St">
+                                </div>
+                                <div class="form-group" style="display: flex; gap: 1rem;">
+                                    <div style="flex: 2;">
+                                        <label for="city">City *</label>
+                                        <input type="text" id="city" name="city" required placeholder="Indianapolis">
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <label for="zip">ZIP *</label>
+                                        <input type="text" id="zip" name="zip" required placeholder="46204">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="condition">General Condition *</label>
+                                    <select id="condition" name="condition" required>
+                                        <option value="">Select condition...</option>
+                                        <option value="needs_minor_updates">Needs minor updates</option>
+                                        <option value="needs_major_repairs">Needs major repairs / structural</option>
+                                        <option value="complete_rehab">Complete gut/rehab needed</option>
+                                    </select>
+                                </div>
+                            </fieldset>
+                            
+                            <fieldset>
+                                <legend>Contact Information</legend>
+                                <div class="form-group">
+                                    <label for="contact_name">Full Name *</label>
+                                    <input type="text" id="contact_name" name="contact_name" required placeholder="Jane Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="(317) 555-0198">
+                                </div>
+                            </fieldset>
+
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="consent" required>
+                                <label for="consent">I consent to be contacted regarding this property submission. I understand my data will not be sold to third parties. *</label>
+                            </div>
+
+                            <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Submit Property for Review</button>
+                        </form>
+                        
+                        <!-- JSON Output display for demonstration -->
+                        <pre id="json-output"></pre>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==============================================
+             PROJECTS VIEW
+             ============================================== -->
+        <div id="view-projects" class="view hidden">
+            <!-- Hero with Construction/Renovation background -->
+            <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); padding: 6rem 0;">
+                <div class="container">
+                    <h1>Our Redevelopment Projects</h1>
+                    <p>Explore actual acquisitions and renovations completed in our local market. We do not use stock photos or fabricated case studies.</p>
+                </div>
+            </section>
+
+            <section class="section container">
+                <!-- Dynamically populated by JS JSON data -->
+                <div id="project-grid-container" class="grid-3"></div>
+            </section>
+        </div>
+
+        <!-- ==============================================
+             ABOUT VIEW
+             ============================================== -->
+        <div id="view-about" class="view hidden">
+            <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1541888086925-0c13e4d4d291?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); padding: 6rem 0;">
+                <div class="container">
+                    <h1>Backed by 30 Years of Construction Management</h1>
+                </div>
+            </section>
+
+            <section class="section container grid-2" style="align-items: center;">
+                <div>
+                    <h2>The Operating Standard</h2>
+                    <p style="font-size: 1.1rem;">Residential redevelopment requires more than just capital; it requires disciplined project oversight and an uncompromising standard for quality. We are led by ownership that brings over three decades of commercial and residential construction management experience directly to the local market.</p>
+                    <p style="font-size: 1.1rem;">By managing the acquisition, structural planning, and daily job site execution under one roof, we eliminate the inefficiencies of traditional real estate investing and ensure a higher quality end product.</p>
+                    
+                    <h3 style="margin-top: 3rem;">Our Renovation Team Structure</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem; color: var(--text-muted);">
+                        <li style="margin-bottom: 0.75rem;"><strong>Project Lead:</strong> Strict adherence to municipal codes, safety standards, and project budgets.</li>
+                        <li style="margin-bottom: 0.75rem;"><strong>Renovation Crew One:</strong> Dedicated structural updates, framing, roofing, and rough carpentry.</li>
+                        <li style="margin-bottom: 0.75rem;"><strong>Renovation Crew Two:</strong> Dedicated interior finishing, cabinetry, and details.</li>
+                        <li style="margin-bottom: 0.75rem;"><strong>Licensed Trade Partners:</strong> Verified network for all specialized system installations (HVAC, electrical, plumbing).</li>
+                    </ul>
+                </div>
+                <div>
+                    <!-- Construction/Management Context Image -->
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356f53?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Construction Management Plans" class="content-image">
+                </div>
+            </section>
+        </div>
+
+        <!-- ==============================================
+             CONTACT VIEW
+             ============================================== -->
+        <div id="view-contact" class="view hidden">
+            <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); padding: 6rem 0;">
+                <div class="container">
+                    <h1>Contact Us</h1>
+                    <p>Reach out directly for general inquiries, referrals, or trade opportunities.</p>
+                </div>
+            </section>
+            
+            <section class="section container text-center" style="text-align: center;">
+                <h2>How can we help?</h2>
+                <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 3rem; flex-wrap: wrap;">
+                    <a href="#sell" class="card" style="display: block; max-width: 400px; text-decoration: none;">
+                        <div class="card-content" style="padding: 3rem 2rem;">
+                            <h3 style="color: var(--accent); font-size: 1.5rem;">I Have a Property to Sell</h3>
+                            <p style="color: var(--text-main); margin-top: 1rem;">Direct property owners click here to use our dedicated, secure evaluation form.</p>
+                        </div>
+                    </a>
+                    <a href="mailto:operations@example.com" class="card" style="display: block; max-width: 400px; border-color: var(--accent); text-decoration: none;">
+                        <div class="card-content" style="padding: 3rem 2rem; background-color: var(--bg-light);">
+                            <h3 style="font-size: 1.5rem;">Agent / Vendor / Referral</h3>
+                            <p style="color: var(--text-main); margin-top: 1rem;">For B2B inquiries and trade partnerships, email us directly at <strong>operations@example.com</strong></p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- SITE FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo" style="color: white; margin-bottom: 1rem; font-size: 1.2rem;">Redeveloper</div>
+                <p style="font-size: 0.9rem;">Direct property acquisition paired with disciplined, hands-on construction management.</p>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Property</h4>
+                <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <li><a href="#sell">Sell a Property</a></li>
+                    <li><a href="#sell">Property FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="border-top: 1px solid #334155; padding-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+            <p>&copy; 2026 Residential Redevelopment Company. All verified rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIC & JSON DATA -->
+    <script>
+        // 1. SPA Routing Logic
+        function handleRouting() {
+            const hash = window.location.hash || '#home';
+            const views = document.querySelectorAll('.view');
+            
+            views.forEach(view => {
+                if ('#' + view.id.replace('view-', '') === hash) {
+                    view.classList.remove('hidden');
+                } else {
+                    view.classList.add('hidden');
+                }
+            });
+            window.scrollTo(0, 0);
+        }
+        window.addEventListener('hashchange', handleRouting);
+        window.addEventListener('load', handleRouting);
+
+        // 2. JSON Project Records Data (Updated with contextually accurate Unsplash images)
+        const projectsDatabase = [
+            {
+                "project_slug": "maple-street-revival",
+                "project_name": "Maple Street Structural Revival",
+                "neighborhood": "Broad Ripple",
+                "property_type": "Single Family",
+                "status": "completed",
+                "status_class": "status-completed",
+                "renovation_summary": "Full foundation stabilization, complete kitchen redesign, and HVAC replacement.",
+                "featured_image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                "project_slug": "oak-avenue-update",
+                "project_name": "Oak Avenue Update",
+                "neighborhood": "Meridian-Kessler",
+                "property_type": "Multi-Unit",
+                "status": "in_renovation",
+                "status_class": "status-renovation",
+                "renovation_summary": "Updating both units with new flooring, cabinetry, and modern plumbing fixtures.",
+                "featured_image": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                "project_slug": "pine-lane-rehab",
+                "project_name": "Pine Lane Complete Rehab",
+                "neighborhood": "Fountain Square",
+                "property_type": "Single Family",
+                "status": "acquired",
+                "status_class": "status-acquired",
+                "renovation_summary": "Currently in architectural planning phase for a complete gut rehabilitation.",
+                "featured_image": "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // 3. Render JSON to DOM
+        function renderProjects() {
+            const container = document.getElementById('project-grid-container');
+            container.innerHTML = projectsDatabase.map(project => `
+                <article class="project-card">
+                    <img src="${project.featured_image}" alt="${project.project_name}">
+                    <div class="project-content">
+                        <span class="status-badge ${project.status_class}">${project.status.replace('_', ' ')}</span>
+                        <h3>${project.project_name}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">${project.neighborhood} &bull; ${project.property_type}</p>
+                        <p style="margin-top: 1rem; font-size: 0.95rem;">${project.renovation_summary}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+        window.addEventListener('DOMContentLoaded', renderProjects);
+
+        // 4. Form Submission Payload Generation Logic
+        document.getElementById('property-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Build the JSON Payload based on our defined schema
+            const payload = {
+                "lead_type": "property_submission",
+                "lead_status": "new",
+                "property_details": {
+                    "address": document.getElementById('address').value,
+                    "city": document.getElementById('city').value,
+                    "zip_code": document.getElementById('zip').value,
+                    "property_condition": document.getElementById('condition').value
+                },
+                "contact_details": {
+                    "contact_name": document.getElementById('contact_name').value,
+                    "phone": document.getElementById('phone').value,
+                },
+                "tracking_metadata": {
+                    "lead_source": "website_property_form",
+                    "submission_timestamp": new Date().toISOString(),
+                    "form_version": "1.0"
+                }
+            };
+
+            // Display JSON output for prototype visualization
+            const outputBox = document.getElementById('json-output');
+            outputBox.style.display = 'block';
+            outputBox.textContent = "// API Payload Generated (Sent to CRM Webhook)\n\n" + JSON.stringify(payload, null, 2);
+            
+            // UX feedback
+            const btn = this.querySelector('button');
+            btn.textContent = "Submission Captured Successfully!";
+            btn.style.backgroundColor = "#16a34a"; // Green
+            
+            setTimeout(() => {
+                btn.textContent = "Submit Property for Review";
+                btn.style.backgroundColor = "";
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
